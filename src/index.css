@@ -1,0 +1,196 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-electric: #3B82F6;
+  --color-cyan-accent: #0891B2;
+  --color-purple-accent: #7C3AED;
+}
+
+/* =========================================================
+   Semantic Neumorphic Tokens — Light & Dark Palettes
+   ========================================================= */
+:root {
+  --bg-canvas: #E6ECF5;
+  --bg-canvas-alt: #DFE6F1;
+  --bg-surface: #E9EFF7;
+  --bg-surface-strong: #F2F6FC;
+  --bg-glass: rgba(230, 236, 245, 0.78);
+  --border-subtle: rgba(148, 163, 184, 0.28);
+
+  --neu-shadow-raised:
+    8px 8px 18px rgba(154, 169, 194, 0.52),
+    -8px -8px 18px rgba(255, 255, 255, 0.92);
+  --neu-shadow-raised-sm:
+    4px 4px 10px rgba(154, 169, 194, 0.45),
+    -4px -4px 10px rgba(255, 255, 255, 0.88);
+  --neu-shadow-pressed:
+    inset 4px 4px 9px rgba(154, 169, 194, 0.48),
+    inset -4px -4px 9px rgba(255, 255, 255, 0.88);
+  --neu-shadow-pressed-lg:
+    inset 7px 7px 16px rgba(154, 169, 194, 0.48),
+    inset -7px -7px 16px rgba(255, 255, 255, 0.86);
+  --neu-btn-primary:
+    5px 5px 14px rgba(59, 130, 246, 0.34),
+    -4px -4px 10px rgba(255, 255, 255, 0.7);
+  --neu-grid-line: rgba(71, 85, 105, 0.055);
+}
+
+.dark {
+  --bg-canvas: #0E1525;
+  --bg-canvas-alt: #0B111E;
+  --bg-surface: #111A2D;
+  --bg-surface-strong: #152037;
+  --bg-glass: rgba(14, 21, 37, 0.82);
+  --border-subtle: rgba(148, 163, 184, 0.09);
+
+  --neu-shadow-raised:
+    10px 10px 22px rgba(4, 7, 14, 0.72),
+    -8px -8px 20px rgba(34, 49, 78, 0.36);
+  --neu-shadow-raised-sm:
+    5px 5px 12px rgba(4, 7, 14, 0.65),
+    -4px -4px 10px rgba(34, 49, 78, 0.32);
+  --neu-shadow-pressed:
+    inset 4px 4px 9px rgba(4, 7, 14, 0.7),
+    inset -3px -3px 8px rgba(38, 55, 88, 0.3);
+  --neu-shadow-pressed-lg:
+    inset 8px 8px 18px rgba(4, 7, 14, 0.74),
+    inset -6px -6px 14px rgba(34, 49, 78, 0.28);
+  --neu-btn-primary:
+    5px 5px 16px rgba(4, 7, 14, 0.7),
+    -3px -3px 12px rgba(59, 130, 246, 0.2);
+  --neu-grid-line: rgba(148, 163, 184, 0.045);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    overflow-x: hidden;
+    letter-spacing: 0.01em;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* Neumorphic Surface Utilities */
+.neu-surface {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--neu-shadow-raised);
+  transition: background-color 220ms ease, box-shadow 220ms ease, border-color 220ms ease, transform 200ms ease;
+}
+
+.neu-surface-sm {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--neu-shadow-raised-sm);
+  transition: background-color 220ms ease, box-shadow 220ms ease, border-color 220ms ease, transform 200ms ease;
+}
+
+.neu-inset {
+  background-color: var(--bg-canvas-alt);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--neu-shadow-pressed);
+  transition: background-color 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.neu-inset-lg {
+  background-color: var(--bg-canvas-alt);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--neu-shadow-pressed-lg);
+  transition: background-color 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.neu-glass {
+  background-color: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-subtle);
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+  transition: background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.dark .neu-glass {
+  box-shadow: 0 10px 32px rgba(2, 6, 23, 0.45);
+}
+
+.neu-btn-primary {
+  box-shadow: var(--neu-btn-primary);
+  transition: background-color 180ms ease, box-shadow 180ms ease, transform 150ms ease;
+}
+
+.neu-btn-primary:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.neu-btn-soft {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--neu-shadow-raised-sm);
+  transition: background-color 180ms ease, box-shadow 180ms ease, color 180ms ease, transform 150ms ease;
+}
+
+.neu-btn-soft:hover {
+  background-color: var(--bg-surface-strong);
+}
+
+.neu-btn-soft:active {
+  box-shadow: var(--neu-shadow-pressed);
+  transform: translateY(1px);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle engineering grid background */
+.bg-analytics-grid {
+  background-image:
+    linear-gradient(to right, var(--neu-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--neu-grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Clean focus rings for keyboard navigation */
+:focus-visible {
+  outline: 2px solid #3B82F6;
+  outline-offset: 2px;
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.45);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(59, 130, 246, 0.65);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
